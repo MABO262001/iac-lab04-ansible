@@ -1,0 +1,14 @@
+---
+- name: Laboratorio Ansible - Contenedor Apache
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  
+  tasks:
+    - name: Ejecutar contenedor Apache
+      community.docker.docker_container:
+        name: apache_local
+        image: httpd:latest
+        state: started
+        ports:
+          - "8095:80"
